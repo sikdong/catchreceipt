@@ -1,0 +1,52 @@
+name: CatchReceipt
+options:
+  deploymentTarget:
+    iOS: "17.0"
+configs:
+  Debug: debug
+  Release: release
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+targets:
+  CatchReceipt:
+    type: application
+    platform: iOS
+    sources: [App, Shared]
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: CatchReceipt
+        UILaunchScreen: {}
+    entitlements:
+      path: App/App.entitlements
+      properties:
+        com.apple.security.application-groups: [group.com.catchreceipt.mobile]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.catchreceipt.mobile
+    dependencies:
+      - target: CaptureShare
+        embed: true
+  CaptureShare:
+    type: app-extension
+    platform: iOS
+    sources: [Share, Shared]
+    info:
+      path: Share/Info.plist
+      properties:
+        CFBundleDisplayName: CatchReceipt
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.share-services
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).ShareController
+          NSExtensionAttributes:
+            NSExtensionActivationRule:
+              NSExtensionActivationSupportsImageWithMaxCount: 1
+    entitlements:
+      path: Share/Share.entitlements
+      properties:
+        com.apple.security.application-groups: [group.com.catchreceipt.mobile]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.catchreceipt.mobile.share
+        APPLICATION_EXTENSION_API_ONLY: YES

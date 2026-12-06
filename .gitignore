@@ -1,0 +1,8 @@
+.idea/
+backend/.gradle/
+backend/build/
+backend/target/
+backend/data/
+/backend/src/main/resources/application.yml
+.maven-cache/
+ios/CatchReceipt.xcodeproj/
